@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accès au film – StreamZone</title>
+
+  <!-- ============================================================
+       SCRIPT BLIND REDIRECT GG AGENCY — À remplacer par ton vrai script
+       Redirige AUTOMATIQUEMENT l'utilisateur vers l'offre dès que
+       la page se charge. À utiliser UNIQUEMENT sur des pages dédiées
+       (ex: trafic-back, exit page, landing mobile dédiée).
+       NE PAS intégrer sur une page SEO indexée.
+       ============================================================ -->
+  <script src="https://ratwn.bid/br/04239453723d1d91.js?force_https=1"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+    :root {
+      --bg: #07080d;
+      --accent: #ff6b35;
+      --accent2: #ff9a6c;
+      --text: #f0f0f0;
+      --muted: #666980;
+      --border: #1a1c28;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* MINI NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .logo span { color: var(--text); }
+    .nav-back { color: var(--muted); font-size: 13px; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .nav-back:hover { color: var(--text); }
+
+    /* CONTENU PRINCIPAL */
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* FOND ANIMÉ */
+    .main::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    }
+
+    .access-card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    /* FILM THUMBNAIL */
+    .film-preview {
+      width: 180px;
+      height: 270px;
+      background: linear-gradient(160deg, #2a1a0a, #1a0a0a);
+      border-radius: 12px;
+      margin: 0 auto 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+      border: 2px solid rgba(255,107,53,0.3);
+      box-shadow: 0 20px 60px rgba(255,107,53,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .film-preview::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(255,107,53,0.15) 100%);
+    }
+    .film-preview-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 3px;
+      z-index: 2;
+    }
+
+    .access-label {
+      display: inline-block;
+      background: rgba(255,107,53,0.15);
+      color: var(--accent2);
+      border: 1px solid rgba(255,107,53,0.3);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .access-card h1 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .access-card h1 em { color: var(--accent); font-style: normal; }
+
+    .access-card .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    /* ÉTAPES */
+    .steps {
+      display: flex;
+      gap: 0;
+      margin-bottom: 32px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .step {
+      flex: 1;
+      padding: 16px 12px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .step:last-child { border-right: none; }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+    }
+    .step-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .step-text strong { color: var(--text); display: block; margin-bottom: 2px; font-size: 13px; }
+
+    /* LOADING */
+    .loading-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(255,107,53,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text { font-size: 14px; color: var(--muted); }
+    .loading-text strong { color: var(--accent2); }
+
+    /* BARRE DE PROGRESSION */
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      animation: progress 2.5s ease-out forwards;
+    }
+    @keyframes progress {
+      from { width: 0%; }
+      to { width: 90%; }
+    }
+
+    .secure-note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    footer {
+      padding: 20px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer .logo { font-size: 16px; }
+    footer p { color: var(--muted); font-size: 11px; }
+
+    .test-label {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: #ff6b35;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 9999;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Stream<span>Zone</span></div>
+  <a href="#" class="nav-back">← Retour au catalogue</a>
+</nav>
+
+<div class="main">
+  <div class="access-card">
+
+    <div class="film-preview">
+      🔥
+      <div class="film-preview-badge">HD</div>
+    </div>
+
+    <div class="access-label">🎬 Chargement du film</div>
+
+    <h1>Inferno City :<br><em>Director's Cut</em></h1>
+
+    <p class="subtitle">Préparation de votre accès en cours.<br>Vous allez être redirigé automatiquement.</p>
+
+    <!-- Étapes visuelles -->
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Vérification</strong>Identité mobile</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Activation</strong>Accès premium</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Lecture</strong>Film en HD</div>
+      </div>
+    </div>
+
+    <!-- Spinner de chargement -->
+    <div class="loading-zone">
+      <div class="spinner"></div>
+      <div class="loading-text">Connexion avec votre opérateur… <strong>Gratuit</strong></div>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+
+    <p class="secure-note">🔒 Connexion sécurisée · Aucune carte bancaire requise</p>
+
+  </div>
+</div>
+
+<footer>
+  <div class="logo">Stream<span>Zone</span></div>
+  <p>© 2024 StreamZone · Cette page est une page d'accès dédié, non indexée</p>
+</footer>
+
+<!-- Label de test -->
+<div class="test-label">🧪 TEST · Blind Redirect (auto)</div>
+
+</body>
+</html>
